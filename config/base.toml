@@ -1,0 +1,40 @@
+[app]
+name = "Tickr"
+host = "localhost"
+port = 5000
+
+[http]
+request_timeout_secs = 30
+max_body_bytes = 1048576
+max_concurrent_requests = 100
+
+[http.cors]
+enabled = true
+allow_credentials = false
+allowed_origins = ["http://localhost:3000"]
+allowed_methods = ["GET", "POST", "PUT", "PATCH", "DELETE"]
+allowed_headers = ["Accept", "Authorization", "Content-Type", "X-Request-Id", "X-Trace-Id"]
+exposed_headers = ["X-Request-Id", "X-Trace-Id"]
+max_age_secs = 3600
+
+[http.trace]
+enabled = true
+
+[http.header]
+request_id = "X-Request-Id"
+trace_id = "X-Trace-Id"
+
+[database]
+migrates_on_startup = false
+scheme = "pg"
+host = "localhost"
+port = 5432
+min_connections = 1
+max_connections = 10
+acquire_timeout_secs = 5
+idle_timeout_secs = 600
+max_lifetime_secs = 1800
+
+[log]
+level = "info"
+format = "json"
