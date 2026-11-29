@@ -20,10 +20,12 @@ pub struct Config {
 }
 
 #[allow(clippy::disallowed_methods)]
-pub fn load() -> Result<Config, config::ConfigError> {
-    dotenvy::dotenv().ok();
-
-    let env = std::env::var("APP_ENV").unwrap_or_else(|_| "development".to_owned());
+pub fn load(environment: crate::environment::Environment) -> Result<Config, config::ConfigError> {
+    let env = match environment {
+        crate::environment::Environment::Development => "development",
+        crate::environment::Environment::Production => "production",
+        crate::environment::Environment::Test => "test",
+    };
     Cfg::builder()
         .add_source(File::with_name("config/base"))
         .add_source(File::with_name(&format!("config/{env}")).required(false))
