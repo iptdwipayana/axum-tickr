@@ -1,0 +1,66 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/tickr",
+    "crates/tickr-app",
+    "crates/tickr-db",
+    "crates/tickr-domain",
+    "crates/tickr-http",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/iptdwipayana/axum-tickr"
+repository = "https://github.com/iptdwipayana/axum-tickr"
+authors = ["Dwi Payana <iptdwipayana@gmail.com>"]
+categories = ["rest", "rest::api"]
+keywords = ["web", "api", "rest", "rest-api", "todo", "to-do"]
+rust-version = "1.99"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+mod_module_files = "deny"
+expect_used = "warn"
+unwrap_used = "warn"
+todo = "warn"
+dbg_macro = "warn"
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+
+[workspace.dependencies]
+tickr = { path = "crates/tickr" }
+tickr-app = { path = "crates/tickr-app" }
+tickr-db = { path = "crates/tickr-db" }
+tickr-domain = { path = "crates/tickr-domain" }
+tickr-http = { path = "crates/tickr-http" }
+
+argon2 = { version = "0.6" }
+async-trait = { version = "0.1" }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "tracing", "macros"] }
+config = { version = "0.15", default-features = false, features = ["toml"] }
+dotenvy = { version = "0.15" }
+http-body-util = { version = "0.1" }
+jsonwebtoken = { version = "11", default-features = false, features = ["rust_crypto"] }
+secrecy = { version = "0.10" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "json", "migrate", "time", "uuid", "postgres", "macros"] }
+time = { version = "0.3", default-features = false, features = ["std", "serde", "serde-well-known", "formatting", "parsing"] }
+tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "net", "signal", "sync", "time", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+tower-http = { version = "0.7", default-features = false, features = ["cors", "limit", "propagate-header", "request-id", "timeout", "trace"] }
+tracing = { version = "0.1" }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "ansi", "json", "env-filter"] }
+utoipa = { version = "5" }
+uuid = { version = "1", features = ["serde", "v4", "v7"] }
+validator = { version = "0.21", features = ["derive"] }
