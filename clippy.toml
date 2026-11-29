@@ -1,0 +1,14 @@
+allow-expect-in-tests = true
+allow-unwrap-in-tests = true
+allow-panic-in-tests = true
+allow-dbg-in-tests = true
+too-many-arguments-threshold = 8
+
+disallowed-macros = [
+    { path = "std::dbg", reason = "prefer to use tracing::debug instead" },
+    { path = "std::println", reason = "prefer to use tracing::info instead" },
+    { path = "std::eprintln", reason = "prefer to use tracing::error instead" },
+]
+disallowed-methods = [
+    { path = "std::env::var", reason = "read configuration in tickr::config only" }
+]
