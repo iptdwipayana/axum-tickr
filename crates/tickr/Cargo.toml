@@ -16,6 +16,7 @@ workspace = true
 
 [dependencies]
 tickr-app.workspace = true
+tickr-db.workspace = true
 tickr-http.workspace = true
 
 config = { workspace = true }

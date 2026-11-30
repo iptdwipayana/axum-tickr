@@ -13,12 +13,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let listener = tokio::net::TcpListener::bind(&config.app.addr()).await?;
     tracing::info!(addr = %listener.local_addr()?, "tcp is listening");
 
-    tickr_http::serve(
-        listener,
-        tickr::wire::build_state().await?,
-        tickr::shutdown::signal(),
-    )
-    .await?;
+    let state = tickr::wire::build_state(&config).await?;
+    tracing::info!("state loaded");
 
+    tickr_http::serve(listener, state, tickr::shutdown::signal()).await?;
     Ok(())
 }
