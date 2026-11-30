@@ -1,0 +1,19 @@
+services:
+  pg:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tickr
+      POSTGRES_PASSWORD: tickr
+      POSTGRES_DB: tickr
+    ports:
+      - "5432:5432"
+    volumes:
+      - "pgdata:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tickr"]
+      start_period: 30s
+      interval: 5s
+      timeout: 30s
+      retries: 10
+volumes:
+  pgdata:
