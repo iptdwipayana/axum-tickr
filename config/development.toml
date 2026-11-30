@@ -1,3 +1,6 @@
+[database]
+migrates_on_startup = true
+
 [log]
-level = "debug"
+level = "info"
 format = "pretty"
