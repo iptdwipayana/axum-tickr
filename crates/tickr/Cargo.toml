@@ -15,9 +15,13 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+tickr-app.workspace = true
+tickr-http.workspace = true
+
 config = { workspace = true }
 dotenvy = { workspace = true }
 secrecy = { workspace = true }
 serde = { workspace = true }
+tokio = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }

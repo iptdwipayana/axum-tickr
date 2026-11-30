@@ -13,3 +13,10 @@ publish.workspace = true
 
 [lints]
 workspace = true
+
+[dependencies]
+tickr-app.workspace = true
+tickr-domain.workspace = true
+
+axum = { workspace = true }
+tokio = { workspace = true }
