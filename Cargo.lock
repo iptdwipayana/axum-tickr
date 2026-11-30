@@ -1607,6 +1607,7 @@ dependencies = [
  "secrecy",
  "serde",
  "tickr-app",
+ "tickr-db",
  "tickr-http",
  "tokio",
  "tracing",
@@ -1625,6 +1626,7 @@ dependencies = [
 name = "tickr-db"
 version = "0.1.0"
 dependencies = [
+ "async-trait",
  "sqlx",
  "tickr-domain",
 ]
@@ -1641,6 +1643,7 @@ name = "tickr-http"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "serde",
  "tickr-app",
  "tickr-domain",
  "tokio",
