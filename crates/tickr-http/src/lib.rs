@@ -1,4 +1,6 @@
+mod error;
 mod middlewares;
+mod response;
 mod routes;
 mod state;
 

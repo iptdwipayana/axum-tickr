@@ -19,4 +19,5 @@ tickr-app.workspace = true
 tickr-domain.workspace = true
 
 axum = { workspace = true }
+serde = { workspace = true }
 tokio = { workspace = true }
