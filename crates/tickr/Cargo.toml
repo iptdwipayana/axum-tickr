@@ -19,10 +19,12 @@ tickr-app.workspace = true
 tickr-db.workspace = true
 tickr-http.workspace = true
 
+axum = { workspace = true }
 config = { workspace = true }
 dotenvy = { workspace = true }
 secrecy = { workspace = true }
 serde = { workspace = true }
 tokio = { workspace = true }
+tower = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }

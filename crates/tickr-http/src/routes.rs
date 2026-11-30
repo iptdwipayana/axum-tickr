@@ -1,7 +1,5 @@
 mod health;
 
-pub fn router(state: crate::State) -> axum::Router {
-    axum::Router::new()
-        .nest("/api/v1", health::router())
-        .with_state(state)
+pub fn router() -> axum::Router<crate::State> {
+    axum::Router::new().nest("/api/v1", health::router())
 }
